@@ -9,7 +9,7 @@
       --bg-1: #fff0f6;
       --bg-2: #ffe4e6;
       --bg-3: #f3e8ff;
-      --card: rgba(255, 255, 255, 0.88);
+      --card: rgba(255, 255, 255, 0.94);
       --ink: #381e30;
       --muted: #76526b;
       --accent: #ec4899;
@@ -17,7 +17,7 @@
       --hot: #f43f5e;
       --parchment: #fdfbf7;
       --border: rgba(236, 72, 153, 0.24);
-      --shadow: 0 18px 42px rgba(120, 35, 85, 0.14);
+      --shadow: 0 12px 30px rgba(120, 35, 85, 0.12);
     }
 
     * { box-sizing: border-box; margin: 0; padding: 0; }
@@ -28,7 +28,7 @@
       min-height: 100vh;
       overflow-x: hidden;
       background: linear-gradient(135deg, var(--bg-1), var(--bg-2) 50%, var(--bg-3));
-      transition: background 0.7s ease;
+      transition: background 0.5s ease;
       padding-bottom: 92px;
       user-select: none;
       -webkit-tap-highlight-color: transparent;
@@ -38,7 +38,7 @@
     body.mood-meh  { --bg-1: #f3e8ff; --bg-2: #e0e7ff; --bg-3: #fce7f3; }
     body.mood-calm { --bg-1: #ecfdf5; --bg-2: #e0f2fe; --bg-3: #fdf2f8; }
 
-    /* Global 60fps Flower Canvas */
+    /* Global Optimized Flower Canvas */
     #flower-canvas {
       position: fixed;
       inset: 0;
@@ -46,6 +46,7 @@
       height: 100%;
       pointer-events: none;
       z-index: 999;
+      will-change: contents;
     }
 
     /* Top Bar */
@@ -57,8 +58,7 @@
       justify-content: space-between;
       align-items: center;
       padding: 12px 18px;
-      backdrop-filter: blur(12px);
-      background: rgba(255, 255, 255, 0.5);
+      background: rgba(255, 245, 248, 0.92);
       border-bottom: 1px solid var(--border);
     }
 
@@ -68,12 +68,12 @@
       gap: 6px;
       padding: 7px 14px;
       border-radius: 999px;
-      background: var(--card);
+      background: #fff;
       border: 1px solid var(--border);
       font-size: 0.88rem;
       font-weight: 700;
       color: var(--ink);
-      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.06);
+      box-shadow: 0 3px 10px rgba(0, 0, 0, 0.05);
     }
 
     .sound-btn { cursor: pointer; }
@@ -90,12 +90,12 @@
 
     .page {
       display: none;
-      animation: fadeUp 0.4s ease both;
+      animation: fadeUp 0.3s ease both;
     }
     .page.active { display: block; }
 
     @keyframes fadeUp {
-      from { opacity: 0; transform: translateY(14px); }
+      from { opacity: 0; transform: translateY(10px); }
       to { opacity: 1; transform: translateY(0); }
     }
 
@@ -130,7 +130,6 @@
       border-radius: 24px;
       padding: 22px;
       box-shadow: var(--shadow);
-      backdrop-filter: blur(10px);
       margin-bottom: 18px;
     }
 
@@ -160,10 +159,9 @@
       cursor: pointer;
       color: #fff;
       background: linear-gradient(135deg, #f43f5e, #ec4899, #8b5cf6);
-      box-shadow: 0 8px 20px rgba(236, 72, 153, 0.28);
-      transition: transform 0.15s ease, filter 0.15s ease;
+      box-shadow: 0 6px 16px rgba(236, 72, 153, 0.25);
+      transition: transform 0.12s ease;
     }
-    .btn:hover { filter: brightness(1.06); }
     .btn:active { transform: scale(0.95); }
     .btn-soft {
       background: rgba(236, 72, 153, 0.12);
@@ -194,11 +192,11 @@
       height: 200px;
       background: linear-gradient(145deg, #fda4af, #f472b6);
       border-radius: 16px;
-      box-shadow: 0 18px 38px rgba(244, 63, 94, 0.25);
+      box-shadow: 0 14px 30px rgba(244, 63, 94, 0.22);
       cursor: pointer;
-      transition: transform 0.25s ease;
+      transition: transform 0.2s ease;
     }
-    .envelope:hover { transform: translateY(-4px); }
+    .envelope:hover { transform: translateY(-3px); }
 
     .env-flap {
       position: absolute;
@@ -207,7 +205,7 @@
       background: linear-gradient(180deg, #ffe4e6, #f472b6);
       clip-path: polygon(0 0, 100% 0, 50% 100%);
       transform-origin: top;
-      transition: transform 0.6s cubic-bezier(.22, 1, .36, 1);
+      transition: transform 0.5s ease;
       z-index: 4;
       border-radius: 16px 16px 0 0;
     }
@@ -234,10 +232,10 @@
       place-items: center;
       font-size: 1.35rem;
       z-index: 5;
-      box-shadow: 0 6px 14px rgba(159, 18, 57, 0.4);
-      transition: opacity 0.3s ease, transform 0.3s ease;
+      box-shadow: 0 5px 12px rgba(159, 18, 57, 0.35);
+      transition: opacity 0.25s ease, transform 0.25s ease;
     }
-    .envelope.open .wax-seal { opacity: 0; transform: translateX(-50%) scale(1.4); pointer-events: none; }
+    .envelope.open .wax-seal { opacity: 0; transform: translateX(-50%) scale(1.3); pointer-events: none; }
 
     .tap-hint {
       margin-top: 10px;
@@ -255,7 +253,7 @@
       padding: 22px;
       font-family: Georgia, "Times New Roman", serif;
       line-height: 1.75;
-      animation: fadeUp 0.5s ease both;
+      animation: fadeUp 0.35s ease both;
     }
     .letter.show { display: block; }
     .letter p { margin-bottom: 12px; font-size: 1.01rem; }
@@ -280,7 +278,7 @@
       font-weight: 800;
       font-size: 1.05rem;
       background: radial-gradient(circle at 32% 30%, #fb7185, #e11d48 65%, #9f1239);
-      box-shadow: 0 14px 32px rgba(225, 29, 72, 0.35);
+      box-shadow: 0 12px 26px rgba(225, 29, 72, 0.3);
       transition: transform 0.1s ease;
       display: flex;
       flex-direction: column;
@@ -289,12 +287,12 @@
       gap: 4px;
     }
     .smash-btn:active { transform: scale(0.88); }
-    .smash-btn.shake { animation: shake 0.25s ease; }
+    .smash-btn.shake { animation: shake 0.22s ease; }
 
     @keyframes shake {
       0%, 100% { transform: translateX(0); }
-      25% { transform: translateX(-7px) rotate(-3deg); }
-      75% { transform: translateX(7px) rotate(3deg); }
+      25% { transform: translateX(-6px) rotate(-2deg); }
+      75% { transform: translateX(6px) rotate(2deg); }
     }
 
     .meter-wrap {
@@ -309,7 +307,7 @@
       height: 100%;
       width: 100%;
       background: linear-gradient(90deg, #f43f5e, #f59e0b, #ec4899);
-      transition: width 0.25s ease;
+      transition: width 0.2s ease;
     }
 
     .status-line {
@@ -334,10 +332,10 @@
       resize: vertical;
       outline: none;
       user-select: text;
-      transition: border-color 0.2s ease, opacity 0.4s ease, transform 0.4s ease;
+      transition: border-color 0.2s ease, opacity 0.35s ease, transform 0.35s ease;
     }
     .vent-input:focus { border-color: var(--accent); }
-    .vent-input.shredding { opacity: 0; transform: scale(0.92) rotate(-2deg); }
+    .vent-input.shredding { opacity: 0; transform: scale(0.93); }
 
     /* Mood Dial */
     .mood-grid {
@@ -354,7 +352,6 @@
       font-weight: 700;
       font-size: 0.85rem;
       cursor: pointer;
-      transition: transform 0.15s ease, background 0.2s ease;
     }
     .mood-btn.active {
       background: linear-gradient(135deg, #f43f5e, #8b5cf6);
@@ -376,11 +373,11 @@
       border: 2px dashed var(--accent);
       text-align: center;
       cursor: pointer;
-      transition: transform 0.18s ease, border-color 0.2s ease;
+      transition: transform 0.15s ease;
     }
-    .coupon:hover { transform: translateY(-3px); }
+    .coupon:hover { transform: translateY(-2px); }
     .coupon.claimed {
-      background: linear-gradient(135deg, rgba(16, 185, 129, 0.14), rgba(52, 211, 153, 0.16));
+      background: #ecfdf5;
       border-color: #10b981;
     }
     .coupon-icon { font-size: 1.8rem; margin-bottom: 6px; }
@@ -399,10 +396,9 @@
       gap: 6px;
       padding: 6px;
       border-radius: 999px;
-      background: rgba(255, 255, 255, 0.92);
-      backdrop-filter: blur(14px);
+      background: rgba(255, 255, 255, 0.96);
       border: 1px solid var(--border);
-      box-shadow: 0 12px 28px rgba(80, 20, 60, 0.18);
+      box-shadow: 0 10px 24px rgba(80, 20, 60, 0.16);
     }
     .nav-btn {
       border: none;
@@ -580,12 +576,12 @@
         const gain = audioCtx.createGain();
         osc.type = "sine";
         osc.frequency.setValueAtTime(freq || scale[Math.floor(Math.random() * scale.length)], audioCtx.currentTime);
-        gain.gain.setValueAtTime(0.075, audioCtx.currentTime);
-        gain.gain.exponentialRampToValueAtTime(0.0008, audioCtx.currentTime + 0.5);
+        gain.gain.setValueAtTime(0.07, audioCtx.currentTime);
+        gain.gain.exponentialRampToValueAtTime(0.001, audioCtx.currentTime + 0.42);
         osc.connect(gain);
         gain.connect(audioCtx.destination);
         osc.start();
-        osc.stop(audioCtx.currentTime + 0.52);
+        osc.stop(audioCtx.currentTime + 0.45);
       } catch (e) {}
     }
 
@@ -597,14 +593,30 @@
     });
 
     /* ========================
-       2. 60FPS FLOWER SHOWER
+       2. FAST SPRITE-CACHED FLOWER SHOWER
     ======================== */
     const canvas = document.getElementById("flower-canvas");
     const ctx = canvas.getContext("2d");
     const flowerCountEl = document.getElementById("flower-count");
     const glyphs = ["🌸", "🌺", "🌷", "🌼", "🌻", "🌹", "💮", "✨"];
+
+    // Pre-render each emoji ONCE to a tiny offscreen canvas for lag-free 60fps
+    const sprites = glyphs.map((icon) => {
+      const off = document.createElement("canvas");
+      off.width = 48;
+      off.height = 48;
+      const octx = off.getContext("2d");
+      octx.font = "34px 'Segoe UI Emoji', 'Apple Color Emoji', 'Noto Color Emoji', serif";
+      octx.textAlign = "center";
+      octx.textBaseline = "middle";
+      octx.fillText(icon, 24, 26);
+      return off;
+    });
+
+    const MAX_PARTICLES = 90;
     let particles = [];
     let totalSent = 0;
+    let animating = false;
 
     function resize() {
       canvas.width = window.innerWidth;
@@ -613,39 +625,47 @@
     window.addEventListener("resize", resize);
     resize();
 
-    function spawnFlowers(x, y, count = 14) {
+    function spawnFlowers(x, y, count = 10) {
       for (let i = 0; i < count; i++) {
         const angle = (Math.PI * 2 * i) / count + (Math.random() - 0.5) * 0.5;
-        const speed = 2.4 + Math.random() * 5.2;
+        const speed = 2.4 + Math.random() * 4.8;
         particles.push({
           x, y,
           vx: Math.cos(angle) * speed,
           vy: Math.sin(angle) * speed - 2.4,
-          g: 0.11 + Math.random() * 0.06,
-          size: 16 + Math.random() * 14,
+          g: 0.14 + Math.random() * 0.05,
+          size: 22 + Math.random() * 14,
           rot: Math.random() * Math.PI * 2,
           vrot: (Math.random() - 0.5) * 0.12,
           alpha: 1,
-          icon: glyphs[Math.floor(Math.random() * glyphs.length)]
+          sprite: sprites[Math.floor(Math.random() * sprites.length)]
         });
       }
-      // Extra top-of-screen flower shower
-      for (let j = 0; j < 6; j++) {
+      // Top-of-screen flower shower
+      for (let j = 0; j < 4; j++) {
         particles.push({
           x: Math.random() * canvas.width,
-          y: -20 - Math.random() * 50,
+          y: -24 - Math.random() * 40,
           vx: (Math.random() - 0.5) * 1.4,
-          vy: 2 + Math.random() * 2.5,
-          g: 0.03,
-          size: 18 + Math.random() * 12,
+          vy: 2.5 + Math.random() * 2.5,
+          g: 0.04,
+          size: 24 + Math.random() * 12,
           rot: Math.random() * Math.PI * 2,
           vrot: (Math.random() - 0.5) * 0.08,
           alpha: 1,
-          icon: glyphs[Math.floor(Math.random() * glyphs.length)]
+          sprite: sprites[Math.floor(Math.random() * sprites.length)]
         });
+      }
+      if (particles.length > MAX_PARTICLES) {
+        particles.splice(0, particles.length - MAX_PARTICLES);
       }
       totalSent += count;
       flowerCountEl.textContent = totalSent;
+
+      if (!animating) {
+        animating = true;
+        requestAnimationFrame(loop);
+      }
     }
 
     function loop() {
@@ -656,26 +676,32 @@
         p.y += p.vy;
         p.vy += p.g;
         p.rot += p.vrot;
-        if (p.y > canvas.height * 0.72) p.alpha -= 0.018;
+        if (p.y > canvas.height * 0.7) p.alpha -= 0.025;
+
+        if (p.alpha <= 0 || p.y > canvas.height + 40) {
+          particles.splice(i, 1);
+          continue;
+        }
 
         ctx.save();
-        ctx.globalAlpha = Math.max(0, p.alpha);
+        ctx.globalAlpha = p.alpha;
         ctx.translate(p.x, p.y);
         ctx.rotate(p.rot);
-        ctx.font = `${p.size}px serif`;
-        ctx.textAlign = "center";
-        ctx.textBaseline = "middle";
-        ctx.fillText(p.icon, 0, 0);
+        const half = p.size * 0.5;
+        ctx.drawImage(p.sprite, -half, -half, p.size, p.size);
         ctx.restore();
-
-        if (p.alpha <= 0 || p.y > canvas.height + 50) particles.splice(i, 1);
       }
-      requestAnimationFrame(loop);
+
+      if (particles.length > 0) {
+        requestAnimationFrame(loop);
+      } else {
+        ctx.clearRect(0, 0, canvas.width, canvas.height);
+        animating = false;
+      }
     }
-    loop();
 
     document.addEventListener("pointerdown", (e) => {
-      spawnFlowers(e.clientX, e.clientY, 12);
+      spawnFlowers(e.clientX, e.clientY, 8);
       playChime();
     });
 
@@ -706,7 +732,7 @@
       envHint.textContent = opening ? "Tap again to fold it back" : "Tap the wax seal to open";
       if (opening) {
         const r = envelope.getBoundingClientRect();
-        spawnFlowers(r.left + r.width / 2, r.top + 60, 26);
+        spawnFlowers(r.left + r.width / 2, r.top + 60, 18);
         scale.slice(0, 4).forEach((n, i) => setTimeout(() => playChime(n), i * 85));
       }
     });
@@ -728,77 +754,4 @@
       void smashBtn.offsetWidth;
       smashBtn.classList.add("shake");
 
-      const r = smashBtn.getBoundingClientRect();
-      spawnFlowers(r.left + r.width / 2, r.top + r.height / 2, 18);
-
-      if (rage > 50) {
-        rageStatus.textContent = `Irritation Level: ${rage}% — Keep smashing! 💥`;
-      } else if (rage > 0) {
-        rageStatus.textContent = `Irritation Level: ${rage}% — Almost turned to petals 🌸`;
-      } else {
-        rageStatus.textContent = "Irritation smashed into 100% flowers! 🌸✨";
-        resetRage.style.display = "inline-flex";
-      }
-    });
-
-    resetRage.addEventListener("click", () => {
-      rage = 100;
-      meterFill.style.width = "100%";
-      rageStatus.textContent = "Irritation Level: 100% (Fresh round, go ahead)";
-      resetRage.style.display = "none";
-    });
-
-    /* ========================
-       6. VENT SHREDDER
-    ======================== */
-    const ventInput = document.getElementById("vent-input");
-    document.getElementById("shred-btn").addEventListener("click", () => {
-      const r = ventInput.getBoundingClientRect();
-      ventInput.classList.add("shredding");
-      spawnFlowers(r.left + r.width / 2, r.top + r.height / 2, 30);
-      setTimeout(() => {
-        ventInput.value = "";
-        ventInput.classList.remove("shredding");
-        ventInput.placeholder = "Shredded into flowers! Type again anytime 🌸";
-      }, 420);
-    });
-
-    /* ========================
-       7. MOOD DIAL & COUPONS
-    ======================== */
-    const moodMsg = document.getElementById("mood-msg");
-    document.querySelectorAll(".mood-btn").forEach((btn) => {
-      btn.addEventListener("click", () => {
-        document.querySelectorAll(".mood-btn").forEach((b) => b.classList.remove("active"));
-        btn.classList.add("active");
-        document.body.className = btn.dataset.body;
-        moodMsg.textContent = btn.dataset.msg;
-      });
-    });
-
-    document.querySelectorAll(".coupon").forEach((c) => {
-      c.addEventListener("click", () => {
-        const claimed = c.classList.toggle("claimed");
-        c.querySelector(".coupon-state").textContent = claimed ? "Claimed ✓" : "Tap to claim";
-      });
-    });
-
-    /* ========================
-       8. MEGA FLOWER STORM
-    ======================== */
-    document.getElementById("storm-btn").addEventListener("click", () => {
-      let waves = 0;
-      const storm = setInterval(() => {
-        spawnFlowers(
-          Math.random() * window.innerWidth,
-          Math.random() * (window.innerHeight * 0.65),
-          18
-        );
-        playChime();
-        waves++;
-        if (waves >= 10) clearInterval(storm);
-      }, 240);
-    });
-  </script>
-</body>
-</html>
+      const r = smashBtn.getBounding
