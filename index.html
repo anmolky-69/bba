@@ -6,18 +6,17 @@
   <title>Permission to Be Mad 🌸</title>
   <style>
     :root {
-      --bg-1: #fff0f6;
-      --bg-2: #ffe4e6;
-      --bg-3: #f3e8ff;
+      --bg-1: #ffe4e6;
+      --bg-2: #fecdd3;
+      --bg-3: #fde68a;
       --card: rgba(255, 255, 255, 0.94);
       --ink: #381e30;
       --muted: #76526b;
       --accent: #ec4899;
-      --accent-2: #8b5cf6;
       --hot: #f43f5e;
       --parchment: #fdfbf7;
       --border: rgba(236, 72, 153, 0.24);
-      --shadow: 0 12px 30px rgba(120, 35, 85, 0.12);
+      --shadow: 0 12px 28px rgba(120, 35, 85, 0.12);
     }
 
     * { box-sizing: border-box; margin: 0; padding: 0; }
@@ -28,7 +27,7 @@
       min-height: 100vh;
       overflow-x: hidden;
       background: linear-gradient(135deg, var(--bg-1), var(--bg-2) 50%, var(--bg-3));
-      transition: background 0.5s ease;
+      transition: background 0.4s ease;
       padding-bottom: 92px;
       user-select: none;
       -webkit-tap-highlight-color: transparent;
@@ -38,16 +37,60 @@
     body.mood-meh  { --bg-1: #f3e8ff; --bg-2: #e0e7ff; --bg-3: #fce7f3; }
     body.mood-calm { --bg-1: #ecfdf5; --bg-2: #e0f2fe; --bg-3: #fdf2f8; }
 
-    #flower-canvas {
+    /* Fast GPU-Accelerated Flower Layer */
+    #flower-layer {
       position: fixed;
       inset: 0;
-      width: 100%;
-      height: 100%;
       pointer-events: none;
+      overflow: hidden;
       z-index: 999;
-      will-change: contents;
     }
 
+    .petal {
+      position: fixed;
+      left: 0;
+      top: 0;
+      font-size: 24px;
+      line-height: 1;
+      pointer-events: none;
+      will-change: transform, opacity;
+      animation: burst 0.9s cubic-bezier(0.15, 0.7, 0.35, 1) forwards;
+    }
+
+    .rain-petal {
+      position: fixed;
+      top: -36px;
+      font-size: 24px;
+      line-height: 1;
+      pointer-events: none;
+      will-change: transform, opacity;
+      animation: rainFall 1.35s linear forwards;
+    }
+
+    @keyframes burst {
+      0% {
+        transform: translate3d(var(--x), var(--y), 0) scale(0.5) rotate(0deg);
+        opacity: 1;
+      }
+      100% {
+        transform: translate3d(calc(var(--x) + var(--dx)), calc(var(--y) + var(--dy)), 0) scale(1.15) rotate(var(--rot));
+        opacity: 0;
+      }
+    }
+
+    @keyframes rainFall {
+      0% {
+        transform: translate3d(0, 0, 0) rotate(0deg);
+        opacity: 1;
+      }
+      85% { opacity: 1; }
+      100% {
+        transform: translate3d(var(--drift), 105vh, 0) rotate(var(--rot));
+        opacity: 0;
+      }
+    }
+
+    /* Top Bar */
     .topbar {
       position: sticky;
       top: 0;
@@ -56,7 +99,7 @@
       justify-content: space-between;
       align-items: center;
       padding: 12px 18px;
-      background: rgba(255, 245, 248, 0.94);
+      background: rgba(255, 245, 248, 0.95);
       border-bottom: 1px solid var(--border);
     }
 
@@ -71,12 +114,11 @@
       font-size: 0.88rem;
       font-weight: 700;
       color: var(--ink);
-      box-shadow: 0 3px 10px rgba(0, 0, 0, 0.05);
     }
 
     .sound-btn { cursor: pointer; }
-    .sound-btn:active { transform: scale(0.94); }
 
+    /* Pages */
     .container {
       max-width: 760px;
       margin: 0 auto;
@@ -85,14 +127,11 @@
       z-index: 10;
     }
 
-    .page {
-      display: none;
-      animation: fadeUp 0.28s ease both;
-    }
-    .page.active { display: block; }
+    .page { display: none; }
+    .page.active { display: block; animation: fadeUp 0.25s ease both; }
 
     @keyframes fadeUp {
-      from { opacity: 0; transform: translateY(10px); }
+      from { opacity: 0; transform: translateY(8px); }
       to { opacity: 1; transform: translateY(0); }
     }
 
@@ -130,17 +169,8 @@
       margin-bottom: 18px;
     }
 
-    .card h2 {
-      font-family: Georgia, serif;
-      font-size: 1.2rem;
-      margin-bottom: 6px;
-    }
-
-    .card-sub {
-      font-size: 0.88rem;
-      color: var(--muted);
-      margin-bottom: 14px;
-    }
+    .card h2 { font-family: Georgia, serif; font-size: 1.2rem; margin-bottom: 6px; }
+    .card-sub { font-size: 0.88rem; color: var(--muted); margin-bottom: 14px; }
 
     .btn {
       display: inline-flex;
@@ -156,7 +186,6 @@
       color: #fff;
       background: linear-gradient(135deg, #f43f5e, #ec4899, #8b5cf6);
       box-shadow: 0 6px 16px rgba(236, 72, 153, 0.25);
-      transition: transform 0.12s ease;
     }
     .btn:active { transform: scale(0.95); }
     .btn-soft {
@@ -175,13 +204,7 @@
     }
 
     /* Page 1: Envelope */
-    .envelope-wrap {
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      margin: 8px 0;
-    }
-
+    .envelope-wrap { display: flex; flex-direction: column; align-items: center; margin: 8px 0; }
     .envelope {
       position: relative;
       width: min(310px, 86vw);
@@ -190,10 +213,7 @@
       border-radius: 16px;
       box-shadow: 0 14px 30px rgba(244, 63, 94, 0.22);
       cursor: pointer;
-      transition: transform 0.2s ease;
     }
-    .envelope:hover { transform: translateY(-3px); }
-
     .env-flap {
       position: absolute;
       top: 0; left: 0;
@@ -206,7 +226,6 @@
       border-radius: 16px 16px 0 0;
     }
     .envelope.open .env-flap { transform: rotateX(180deg); z-index: 1; }
-
     .env-pocket {
       position: absolute;
       inset: 0;
@@ -215,7 +234,6 @@
       border-radius: 16px;
       z-index: 3;
     }
-
     .wax-seal {
       position: absolute;
       top: 82px; left: 50%;
@@ -228,16 +246,10 @@
       place-items: center;
       font-size: 1.35rem;
       z-index: 5;
-      box-shadow: 0 5px 12px rgba(159, 18, 57, 0.35);
-      transition: opacity 0.25s ease, transform 0.25s ease;
+      transition: opacity 0.25s ease;
     }
-    .envelope.open .wax-seal { opacity: 0; transform: translateX(-50%) scale(1.3); pointer-events: none; }
-
-    .tap-hint {
-      margin-top: 10px;
-      font-size: 0.86rem;
-      color: var(--muted);
-    }
+    .envelope.open .wax-seal { opacity: 0; pointer-events: none; }
+    .tap-hint { margin-top: 10px; font-size: 0.86rem; color: var(--muted); }
 
     .letter {
       display: none;
@@ -249,24 +261,15 @@
       padding: 22px;
       font-family: Georgia, "Times New Roman", serif;
       line-height: 1.75;
-      animation: fadeUp 0.3s ease both;
     }
-    .letter.show { display: block; }
+    .letter.show { display: block; animation: fadeUp 0.25s ease both; }
     .letter p { margin-bottom: 12px; font-size: 1.01rem; }
     .letter .sign { text-align: right; font-style: italic; color: #be185d; margin-bottom: 0; }
 
-    /* Page 2: Rage-to-Flowers Room */
-    .smash-stage {
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      gap: 12px;
-      padding: 12px 0;
-    }
-
+    /* Page 2: Smash & Vent */
+    .smash-stage { display: flex; flex-direction: column; align-items: center; gap: 12px; padding: 12px 0; }
     .smash-btn {
-      width: 150px;
-      height: 150px;
+      width: 150px; height: 150px;
       border-radius: 50%;
       border: none;
       cursor: pointer;
@@ -275,7 +278,6 @@
       font-size: 1.05rem;
       background: radial-gradient(circle at 32% 30%, #fb7185, #e11d48 65%, #9f1239);
       box-shadow: 0 12px 26px rgba(225, 29, 72, 0.3);
-      transition: transform 0.1s ease;
       display: flex;
       flex-direction: column;
       align-items: center;
@@ -283,40 +285,22 @@
       gap: 4px;
     }
     .smash-btn:active { transform: scale(0.88); }
-    .smash-btn.shake { animation: shake 0.2s ease; }
-
-    @keyframes shake {
-      0%, 100% { transform: translateX(0); }
-      25% { transform: translateX(-6px) rotate(-2deg); }
-      75% { transform: translateX(6px) rotate(2deg); }
-    }
 
     .meter-wrap {
-      width: 100%;
-      max-width: 360px;
-      height: 14px;
+      width: 100%; max-width: 360px; height: 14px;
       border-radius: 999px;
       background: rgba(236, 72, 153, 0.16);
       overflow: hidden;
     }
     .meter-fill {
-      height: 100%;
-      width: 100%;
+      height: 100%; width: 100%;
       background: linear-gradient(90deg, #f43f5e, #f59e0b, #ec4899);
       transition: width 0.2s ease;
     }
-
-    .status-line {
-      font-size: 0.9rem;
-      font-weight: 700;
-      color: var(--hot);
-      min-height: 22px;
-      text-align: center;
-    }
+    .status-line { font-size: 0.9rem; font-weight: 700; color: var(--hot); min-height: 22px; text-align: center; }
 
     .vent-input {
-      width: 100%;
-      min-height: 92px;
+      width: 100%; min-height: 92px;
       border-radius: 16px;
       border: 1.5px solid var(--border);
       padding: 14px;
@@ -327,16 +311,11 @@
       resize: vertical;
       outline: none;
       user-select: text;
-      transition: border-color 0.2s ease, opacity 0.3s ease, transform 0.3s ease;
+      transition: opacity 0.25s ease;
     }
-    .vent-input:focus { border-color: var(--accent); }
-    .vent-input.shredding { opacity: 0; transform: scale(0.93); }
+    .vent-input.shredding { opacity: 0; }
 
-    .mood-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(145px, 1fr));
-      gap: 10px;
-    }
+    .mood-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(145px, 1fr)); gap: 10px; }
     .mood-btn {
       padding: 11px 10px;
       border-radius: 14px;
@@ -353,13 +332,8 @@
       border-color: transparent;
     }
 
-    /* Page 3: Peace Coupons */
-    .coupons {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(165px, 1fr));
-      gap: 12px;
-      margin-bottom: 16px;
-    }
+    /* Page 3: Coupons */
+    .coupons { display: grid; grid-template-columns: repeat(auto-fit, minmax(165px, 1fr)); gap: 12px; margin-bottom: 16px; }
     .coupon {
       padding: 16px 12px;
       border-radius: 18px;
@@ -367,13 +341,8 @@
       border: 2px dashed var(--accent);
       text-align: center;
       cursor: pointer;
-      transition: transform 0.15s ease;
     }
-    .coupon:hover { transform: translateY(-2px); }
-    .coupon.claimed {
-      background: #ecfdf5;
-      border-color: #10b981;
-    }
+    .coupon.claimed { background: #ecfdf5; border-color: #10b981; }
     .coupon-icon { font-size: 1.8rem; margin-bottom: 6px; }
     .coupon-title { font-weight: 700; font-size: 0.9rem; margin-bottom: 4px; }
     .coupon-state { font-size: 0.78rem; color: var(--muted); }
@@ -411,3 +380,330 @@
     }
   </style>
 </head>
+<body class="mood-fire">
+
+  <div id="flower-layer"></div>
+
+  <header class="topbar">
+    <div class="pill">🌸 Flowers sent: <span id="flower-count">0</span></div>
+    <button class="pill sound-btn" id="sound-toggle" type="button">🔊 Chimes: ON</button>
+  </header>
+
+  <main class="container">
+    <!-- PAGE 1 -->
+    <section class="page active" id="page-1">
+      <div class="tag">Page 1 of 3 • Long-Distance Peace Offering</div>
+      <h1>You’re Allowed to Be Mad Today 🌸</h1>
+      <p class="subtitle">Even if neither of us knows why. Tap anywhere on the screen for a shower of flowers.</p>
+
+      <div class="card">
+        <div class="envelope-wrap">
+          <div class="envelope" id="envelope" title="Tap to open">
+            <div class="env-flap"></div>
+            <div class="env-pocket"></div>
+            <div class="wax-seal">🌺</div>
+          </div>
+          <div class="tap-hint" id="env-hint">Tap the wax seal to open</div>
+        </div>
+
+        <div class="letter" id="letter">
+          <p>Hey you,</p>
+          <p>
+            I know everything feels super irritating right now and you're pissed off without even knowing why—and honestly, that's one of the worst feelings because you can't even point at one thing to fix.
+          </p>
+          <p>
+            I'm not going to tell you to "calm down" or ask twenty questions about what's wrong. You don't owe me a reason, a nice mood, or fast replies today.
+          </p>
+          <p>
+            Since I can't show up in person with snacks and sit quietly next to you, I made you a little place to smash your annoyance into flowers. Tap as aggressively as you want—every click sends a fresh bouquet across the miles.
+          </p>
+          <p class="sign">— Still on your team ✨</p>
+        </div>
+
+        <div class="center-row">
+          <button class="btn" type="button" onclick="goPage(2)">Enter Smash & Vent Room →</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- PAGE 2 -->
+    <section class="page" id="page-2">
+      <div class="tag">Page 2 of 3 • Rage-to-Flowers Lab</div>
+      <h1>Turn Annoyance Into Petals 💥🌸</h1>
+      <p class="subtitle">No logic required. Just tap, smash, or shred whatever is getting on your nerves.</p>
+
+      <div class="card">
+        <h2>🥊 The Unexplained-Rage Button</h2>
+        <p class="card-sub">Tap aggressively to drain the irritation meter. Every hit explodes into flowers.</p>
+        <div class="smash-stage">
+          <button class="smash-btn" id="smash-btn" type="button">
+            <span style="font-size: 2rem;">😤</span>
+            <span>SMASH ME</span>
+          </button>
+          <div class="meter-wrap">
+            <div class="meter-fill" id="meter-fill"></div>
+          </div>
+          <div class="status-line" id="rage-status">Irritation Level: 100% (Valid)</div>
+          <button class="btn btn-soft" type="button" id="reset-rage" style="display:none;">↻ Refill Rage Meter</button>
+        </div>
+      </div>
+
+      <div class="card">
+        <h2>🌪️ The Zero-Trace Vent Shredder</h2>
+        <p class="card-sub">Type a rant or just keyboard-smash (<code>asdfghjkl</code>). Nothing is saved or sent—it just turns into flowers.</p>
+        <textarea class="vent-input" id="vent-input" placeholder="Type whatever is annoying you... or just smash random keys here..."></textarea>
+        <div class="center-row">
+          <button class="btn" type="button" id="shred-btn">🌸 Shred Into Flowers</button>
+        </div>
+      </div>
+
+      <div class="card">
+        <h2>🎚️ Current Vibe Check</h2>
+        <p class="card-sub">Pick your exact level of done-with-everything to shift the colors.</p>
+        <div class="mood-grid">
+          <button class="mood-btn active" data-body="mood-fire" data-msg="Fair. Stay mad as long as you need. 🔥">🔥 Fight a Wall</button>
+          <button class="mood-btn" data-body="mood-fire" data-msg="Honestly, air IS pretty annoying today. 😤">😤 Annoyed at Air</button>
+          <button class="mood-btn" data-body="mood-meh" data-msg="Do Not Disturb mode officially activated. 😒">😒 Leave Me Alone</button>
+          <button class="mood-btn" data-body="mood-calm" data-msg="A tiny win. Still sending flowers anyway. 🌸">🌸 Slightly Less Mad</button>
+        </div>
+        <div class="status-line" id="mood-msg" style="margin-top: 12px;">Fair. Stay mad as long as you need. 🔥</div>
+        <div class="center-row">
+          <button class="btn btn-soft" type="button" onclick="goPage(3)">Open Peace Treaty →</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- PAGE 3 -->
+    <section class="page" id="page-3">
+      <div class="tag">Page 3 of 3 • Zero-Pressure Peace Treaty</div>
+      <h1>Pocket Peace Coupons 🎟️</h1>
+      <p class="subtitle">Tap any coupon to claim it whenever you want—no strings, no expiry.</p>
+
+      <div class="card">
+        <div class="coupons">
+          <div class="coupon">
+            <div class="coupon-icon">🤐</div>
+            <div class="coupon-title">No "Why Are You Mad?" Pass</div>
+            <div class="coupon-state">Tap to claim</div>
+          </div>
+          <div class="coupon">
+            <div class="coupon-icon">🎧</div>
+            <div class="coupon-title">100% Venting, 0% Advice</div>
+            <div class="coupon-state">Tap to claim</div>
+          </div>
+          <div class="coupon">
+            <div class="coupon-icon">🍫</div>
+            <div class="coupon-title">Next-Meetup Cravings Treat</div>
+            <div class="coupon-state">Tap to claim</div>
+          </div>
+          <div class="coupon">
+            <div class="coupon-icon">🛋️</div>
+            <div class="coupon-title">Silent Company Call</div>
+            <div class="coupon-state">Tap to claim</div>
+          </div>
+        </div>
+
+        <div class="center-row">
+          <button class="btn" type="button" id="storm-btn">🌸 Trigger Mega Flower Storm</button>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <nav class="bottom-nav">
+    <button class="nav-btn active" data-page="1" onclick="goPage(1)">1. Note</button>
+    <button class="nav-btn" data-page="2" onclick="goPage(2)">2. Smash & Vent</button>
+    <button class="nav-btn" data-page="3" onclick="goPage(3)">3. Peace Treaty</button>
+  </nav>
+
+  <script>
+    /* 1. SOFT CHIMES */
+    let soundOn = true;
+    let audioCtx = null;
+    const scale = [523.25, 587.33, 659.25, 783.99, 880.0, 1046.5];
+
+    function playChime(freq) {
+      if (!soundOn) return;
+      try {
+        if (!audioCtx) {
+          const AC = window.AudioContext || window.webkitAudioContext;
+          audioCtx = new AC();
+        }
+        if (audioCtx.state === "suspended") audioCtx.resume();
+        const osc = audioCtx.createOscillator();
+        const gain = audioCtx.createGain();
+        osc.type = "sine";
+        osc.frequency.setValueAtTime(freq || scale[Math.floor(Math.random() * scale.length)], audioCtx.currentTime);
+        gain.gain.setValueAtTime(0.06, audioCtx.currentTime);
+        gain.gain.exponentialRampToValueAtTime(0.001, audioCtx.currentTime + 0.35);
+        osc.connect(gain);
+        gain.connect(audioCtx.destination);
+        osc.start();
+        osc.stop(audioCtx.currentTime + 0.38);
+      } catch (e) {}
+    }
+
+    const soundToggle = document.getElementById("sound-toggle");
+    soundToggle.addEventListener("click", (e) => {
+      e.stopPropagation();
+      soundOn = !soundOn;
+      soundToggle.textContent = soundOn ? "🔊 Chimes: ON" : "🔇 Chimes: OFF";
+    });
+
+    /* 2. FAST CSS FLOWER SHOWER */
+    const layer = document.getElementById("flower-layer");
+    const flowerCountEl = document.getElementById("flower-count");
+    const glyphs = ["🌸", "🌺", "🌷", "🌼", "🌻", "🌹", "💮", "✨"];
+    let totalSent = 0;
+
+    function spawnFlowers(x, y, count = 8) {
+      const frag = document.createDocumentFragment();
+
+      for (let i = 0; i < count; i++) {
+        const el = document.createElement("span");
+        el.className = "petal";
+        el.textContent = glyphs[Math.floor(Math.random() * glyphs.length)];
+        const angle = (Math.PI * 2 * i) / count + (Math.random() - 0.5) * 0.5;
+        const dist = 70 + Math.random() * 110;
+        el.style.setProperty("--x", x + "px");
+        el.style.setProperty("--y", y + "px");
+        el.style.setProperty("--dx", Math.cos(angle) * dist + "px");
+        el.style.setProperty("--dy", (Math.sin(angle) * dist + 60) + "px");
+        el.style.setProperty("--rot", ((Math.random() - 0.5) * 360) + "deg");
+        el.style.fontSize = (20 + Math.random() * 12) + "px";
+        frag.appendChild(el);
+        setTimeout(() => el.remove(), 920);
+      }
+
+      // Fast top-of-screen flower rain
+      for (let j = 0; j < 4; j++) {
+        const rain = document.createElement("span");
+        rain.className = "rain-petal";
+        rain.textContent = glyphs[Math.floor(Math.random() * glyphs.length)];
+        rain.style.left = (Math.random() * 96) + "vw";
+        rain.style.setProperty("--drift", ((Math.random() - 0.5) * 120) + "px");
+        rain.style.setProperty("--rot", ((Math.random() - 0.5) * 420) + "deg");
+        rain.style.fontSize = (22 + Math.random() * 10) + "px";
+        frag.appendChild(rain);
+        setTimeout(() => rain.remove(), 1380);
+      }
+
+      layer.appendChild(frag);
+      totalSent += count;
+      flowerCountEl.textContent = totalSent;
+    }
+
+    document.addEventListener("pointerdown", (e) => {
+      spawnFlowers(e.clientX, e.clientY, 8);
+      playChime();
+    });
+
+    /* 3. PAGE NAVIGATION */
+    function goPage(num) {
+      document.querySelectorAll(".page").forEach((p, idx) => {
+        p.classList.toggle("active", idx + 1 === num);
+      });
+      document.querySelectorAll(".nav-btn").forEach((b) => {
+        b.classList.toggle("active", Number(b.dataset.page) === num);
+      });
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+
+    /* 4. ENVELOPE */
+    const envelope = document.getElementById("envelope");
+    const letter = document.getElementById("letter");
+    const envHint = document.getElementById("env-hint");
+
+    envelope.addEventListener("click", () => {
+      const opening = !envelope.classList.contains("open");
+      envelope.classList.toggle("open");
+      letter.classList.toggle("show");
+      envHint.textContent = opening ? "Tap again to fold it back" : "Tap the wax seal to open";
+      if (opening) {
+        const r = envelope.getBoundingClientRect();
+        spawnFlowers(r.left + r.width / 2, r.top + 60, 14);
+        scale.slice(0, 4).forEach((n, i) => setTimeout(() => playChime(n), i * 75));
+      }
+    });
+
+    /* 5. RAGE SMASHER */
+    let rage = 100;
+    const smashBtn = document.getElementById("smash-btn");
+    const meterFill = document.getElementById("meter-fill");
+    const rageStatus = document.getElementById("rage-status");
+    const resetRage = document.getElementById("reset-rage");
+
+    smashBtn.addEventListener("click", () => {
+      if (rage <= 0) return;
+      rage = Math.max(0, rage - 10);
+      meterFill.style.width = rage + "%";
+      const r = smashBtn.getBoundingClientRect();
+      spawnFlowers(r.left + r.width / 2, r.top + r.height / 2, 10);
+
+      if (rage > 50) {
+        rageStatus.textContent = `Irritation Level: ${rage}% — Keep smashing! 💥`;
+      } else if (rage > 0) {
+        rageStatus.textContent = `Irritation Level: ${rage}% — Almost turned to petals 🌸`;
+      } else {
+        rageStatus.textContent = "Irritation smashed into 100% flowers! 🌸✨";
+        resetRage.style.display = "inline-flex";
+      }
+    });
+
+    resetRage.addEventListener("click", () => {
+      rage = 100;
+      meterFill.style.width = "100%";
+      rageStatus.textContent = "Irritation Level: 100% (Fresh round, go ahead)";
+      resetRage.style.display = "none";
+    });
+
+    /* 6. VENT SHREDDER */
+    const ventInput = document.getElementById("vent-input");
+    document.getElementById("shred-btn").addEventListener("click", () => {
+      const r = ventInput.getBoundingClientRect();
+      ventInput.classList.add("shredding");
+      spawnFlowers(r.left + r.width / 2, r.top + r.height / 2, 14);
+      setTimeout(() => {
+        ventInput.value = "";
+        ventInput.classList.remove("shredding");
+        ventInput.placeholder = "Shredded into flowers! Type again anytime 🌸";
+      }, 280);
+    });
+
+    /* 7. MOOD DIAL & COUPONS */
+    const moodMsg = document.getElementById("mood-msg");
+    document.querySelectorAll(".mood-btn").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        document.querySelectorAll(".mood-btn").forEach((b) => b.classList.remove("active"));
+        btn.classList.add("active");
+        document.body.className = btn.dataset.body;
+        moodMsg.textContent = btn.dataset.msg;
+      });
+    });
+
+    document.querySelectorAll(".coupon").forEach((c) => {
+      c.addEventListener("click", () => {
+        const claimed = c.classList.toggle("claimed");
+        c.querySelector(".coupon-state").textContent = claimed ? "Claimed ✓" : "Tap to claim";
+      });
+    });
+
+    /* 8. MEGA FLOWER STORM */
+    let stormTimer = null;
+    document.getElementById("storm-btn").addEventListener("click", () => {
+      clearInterval(stormTimer);
+      let waves = 0;
+      stormTimer = setInterval(() => {
+        spawnFlowers(
+          Math.random() * window.innerWidth,
+          Math.random() * (window.innerHeight * 0.65),
+          8
+        );
+        playChime();
+        waves++;
+        if (waves >= 8) clearInterval(stormTimer);
+      }, 200);
+    });
+  </script>
+</body>
+</html>
