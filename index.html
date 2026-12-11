@@ -38,7 +38,6 @@
     body.mood-meh  { --bg-1: #f3e8ff; --bg-2: #e0e7ff; --bg-3: #fce7f3; }
     body.mood-calm { --bg-1: #ecfdf5; --bg-2: #e0f2fe; --bg-3: #fdf2f8; }
 
-    /* Global Optimized Flower Canvas */
     #flower-canvas {
       position: fixed;
       inset: 0;
@@ -49,7 +48,6 @@
       will-change: contents;
     }
 
-    /* Top Bar */
     .topbar {
       position: sticky;
       top: 0;
@@ -58,7 +56,7 @@
       justify-content: space-between;
       align-items: center;
       padding: 12px 18px;
-      background: rgba(255, 245, 248, 0.92);
+      background: rgba(255, 245, 248, 0.94);
       border-bottom: 1px solid var(--border);
     }
 
@@ -79,7 +77,6 @@
     .sound-btn { cursor: pointer; }
     .sound-btn:active { transform: scale(0.94); }
 
-    /* Container & Pages */
     .container {
       max-width: 760px;
       margin: 0 auto;
@@ -90,7 +87,7 @@
 
     .page {
       display: none;
-      animation: fadeUp 0.3s ease both;
+      animation: fadeUp 0.28s ease both;
     }
     .page.active { display: block; }
 
@@ -145,7 +142,6 @@
       margin-bottom: 14px;
     }
 
-    /* Buttons */
     .btn {
       display: inline-flex;
       align-items: center;
@@ -205,7 +201,7 @@
       background: linear-gradient(180deg, #ffe4e6, #f472b6);
       clip-path: polygon(0 0, 100% 0, 50% 100%);
       transform-origin: top;
-      transition: transform 0.5s ease;
+      transition: transform 0.45s ease;
       z-index: 4;
       border-radius: 16px 16px 0 0;
     }
@@ -253,7 +249,7 @@
       padding: 22px;
       font-family: Georgia, "Times New Roman", serif;
       line-height: 1.75;
-      animation: fadeUp 0.35s ease both;
+      animation: fadeUp 0.3s ease both;
     }
     .letter.show { display: block; }
     .letter p { margin-bottom: 12px; font-size: 1.01rem; }
@@ -287,7 +283,7 @@
       gap: 4px;
     }
     .smash-btn:active { transform: scale(0.88); }
-    .smash-btn.shake { animation: shake 0.22s ease; }
+    .smash-btn.shake { animation: shake 0.2s ease; }
 
     @keyframes shake {
       0%, 100% { transform: translateX(0); }
@@ -318,7 +314,6 @@
       text-align: center;
     }
 
-    /* Vent Shredder */
     .vent-input {
       width: 100%;
       min-height: 92px;
@@ -332,12 +327,11 @@
       resize: vertical;
       outline: none;
       user-select: text;
-      transition: border-color 0.2s ease, opacity 0.35s ease, transform 0.35s ease;
+      transition: border-color 0.2s ease, opacity 0.3s ease, transform 0.3s ease;
     }
     .vent-input:focus { border-color: var(--accent); }
     .vent-input.shredding { opacity: 0; transform: scale(0.93); }
 
-    /* Mood Dial */
     .mood-grid {
       display: grid;
       grid-template-columns: repeat(auto-fit, minmax(145px, 1fr));
@@ -417,341 +411,3 @@
     }
   </style>
 </head>
-<body class="mood-fire">
-
-  <canvas id="flower-canvas"></canvas>
-
-  <header class="topbar">
-    <div class="pill">🌸 Flowers sent: <span id="flower-count">0</span></div>
-    <button class="pill sound-btn" id="sound-toggle" type="button">🔊 Chimes: ON</button>
-  </header>
-
-  <main class="container">
-    <!-- PAGE 1: NO REASON NEEDED -->
-    <section class="page active" id="page-1">
-      <div class="tag">Page 1 of 3 • Long-Distance Peace Offering</div>
-      <h1>You’re Allowed to Be Mad Today 🌸</h1>
-      <p class="subtitle">Even if neither of us knows why. Tap anywhere on the screen for a shower of flowers.</p>
-
-      <div class="card">
-        <div class="envelope-wrap">
-          <div class="envelope" id="envelope" title="Tap to open">
-            <div class="env-flap"></div>
-            <div class="env-pocket"></div>
-            <div class="wax-seal">🌺</div>
-          </div>
-          <div class="tap-hint" id="env-hint">Tap the wax seal to open</div>
-        </div>
-
-        <div class="letter" id="letter">
-          <p>Hey you,</p>
-          <p>
-            I know everything feels super irritating right now and you're pissed off without even knowing why—and honestly, that's one of the worst feelings because you can't even point at one thing to fix.
-          </p>
-          <p>
-            I'm not going to tell you to "calm down" or ask twenty questions about what's wrong. You don't owe me a reason, a nice mood, or fast replies today.
-          </p>
-          <p>
-            Since I can't show up in person with snacks and sit quietly next to you, I made you a little place to smash your annoyance into flowers. Tap as aggressively as you want—every click sends a fresh bouquet across the miles.
-          </p>
-          <p class="sign">— Still on your team ✨</p>
-        </div>
-
-        <div class="center-row">
-          <button class="btn" type="button" onclick="goPage(2)">Enter Smash & Vent Room →</button>
-        </div>
-      </div>
-    </section>
-
-    <!-- PAGE 2: SMASH & VENT ROOM -->
-    <section class="page" id="page-2">
-      <div class="tag">Page 2 of 3 • Rage-to-Flowers Lab</div>
-      <h1>Turn Annoyance Into Petals 💥🌸</h1>
-      <p class="subtitle">No logic required. Just tap, smash, or shred whatever is getting on your nerves.</p>
-
-      <!-- Stress Smasher -->
-      <div class="card">
-        <h2>🥊 The Unexplained-Rage Button</h2>
-        <p class="card-sub">Tap aggressively to drain the irritation meter. Every hit explodes into flowers.</p>
-        <div class="smash-stage">
-          <button class="smash-btn" id="smash-btn" type="button">
-            <span style="font-size: 2rem;">😤</span>
-            <span>SMASH ME</span>
-          </button>
-          <div class="meter-wrap">
-            <div class="meter-fill" id="meter-fill"></div>
-          </div>
-          <div class="status-line" id="rage-status">Irritation Level: 100% (Valid)</div>
-          <button class="btn btn-soft" type="button" id="reset-rage" style="display:none;">↻ Refill Rage Meter</button>
-        </div>
-      </div>
-
-      <!-- Vent Shredder -->
-      <div class="card">
-        <h2>🌪️ The Zero-Trace Vent Shredder</h2>
-        <p class="card-sub">Type a rant or just keyboard-smash (<code>asdfghjkl</code>). Nothing is saved or sent—it just turns into flowers.</p>
-        <textarea class="vent-input" id="vent-input" placeholder="Type whatever is annoying you... or just smash random keys here..."></textarea>
-        <div class="center-row">
-          <button class="btn" type="button" id="shred-btn">🌸 Shred Into Flowers</button>
-        </div>
-      </div>
-
-      <!-- Mood Dial -->
-      <div class="card">
-        <h2>🎚️ Current Vibe Check</h2>
-        <p class="card-sub">Pick your exact level of done-with-everything to shift the colors.</p>
-        <div class="mood-grid">
-          <button class="mood-btn active" data-body="mood-fire" data-msg="Fair. Stay mad as long as you need. 🔥">🔥 Fight a Wall</button>
-          <button class="mood-btn" data-body="mood-fire" data-msg="Honestly, air IS pretty annoying today. 😤">😤 Annoyed at Air</button>
-          <button class="mood-btn" data-body="mood-meh" data-msg="Do Not Disturb mode officially activated. 😒">😒 Leave Me Alone</button>
-          <button class="mood-btn" data-body="mood-calm" data-msg="A tiny win. Still sending flowers anyway. 🌸">🌸 Slightly Less Mad</button>
-        </div>
-        <div class="status-line" id="mood-msg" style="margin-top: 12px;">Fair. Stay mad as long as you need. 🔥</div>
-        <div class="center-row">
-          <button class="btn btn-soft" type="button" onclick="goPage(3)">Open Peace Treaty →</button>
-        </div>
-      </div>
-    </section>
-
-    <!-- PAGE 3: PEACE TREATY & STORM -->
-    <section class="page" id="page-3">
-      <div class="tag">Page 3 of 3 • Zero-Pressure Peace Treaty</div>
-      <h1>Pocket Peace Coupons 🎟️</h1>
-      <p class="subtitle">Tap any coupon to claim it whenever you want—no strings, no expiry.</p>
-
-      <div class="card">
-        <div class="coupons">
-          <div class="coupon">
-            <div class="coupon-icon">🤐</div>
-            <div class="coupon-title">No "Why Are You Mad?" Pass</div>
-            <div class="coupon-state">Tap to claim</div>
-          </div>
-          <div class="coupon">
-            <div class="coupon-icon">🎧</div>
-            <div class="coupon-title">100% Venting, 0% Advice</div>
-            <div class="coupon-state">Tap to claim</div>
-          </div>
-          <div class="coupon">
-            <div class="coupon-icon">🍫</div>
-            <div class="coupon-title">Next-Meetup Cravings Treat</div>
-            <div class="coupon-state">Tap to claim</div>
-          </div>
-          <div class="coupon">
-            <div class="coupon-icon">🛋️</div>
-            <div class="coupon-title">Silent Company Call</div>
-            <div class="coupon-state">Tap to claim</div>
-          </div>
-        </div>
-
-        <div class="center-row">
-          <button class="btn" type="button" id="storm-btn">🌸 Trigger Mega Flower Storm</button>
-        </div>
-      </div>
-    </section>
-  </main>
-
-  <nav class="bottom-nav">
-    <button class="nav-btn active" data-page="1" onclick="goPage(1)">1. Note</button>
-    <button class="nav-btn" data-page="2" onclick="goPage(2)">2. Smash & Vent</button>
-    <button class="nav-btn" data-page="3" onclick="goPage(3)">3. Peace Treaty</button>
-  </nav>
-
-  <script>
-    /* ========================
-       1. SOFT WEB AUDIO CHIMES
-    ======================== */
-    let soundOn = true;
-    let audioCtx = null;
-    const scale = [523.25, 587.33, 659.25, 783.99, 880.0, 1046.5];
-
-    function playChime(freq) {
-      if (!soundOn) return;
-      try {
-        if (!audioCtx) {
-          const AC = window.AudioContext || window.webkitAudioContext;
-          audioCtx = new AC();
-        }
-        if (audioCtx.state === "suspended") audioCtx.resume();
-        const osc = audioCtx.createOscillator();
-        const gain = audioCtx.createGain();
-        osc.type = "sine";
-        osc.frequency.setValueAtTime(freq || scale[Math.floor(Math.random() * scale.length)], audioCtx.currentTime);
-        gain.gain.setValueAtTime(0.07, audioCtx.currentTime);
-        gain.gain.exponentialRampToValueAtTime(0.001, audioCtx.currentTime + 0.42);
-        osc.connect(gain);
-        gain.connect(audioCtx.destination);
-        osc.start();
-        osc.stop(audioCtx.currentTime + 0.45);
-      } catch (e) {}
-    }
-
-    const soundToggle = document.getElementById("sound-toggle");
-    soundToggle.addEventListener("click", (e) => {
-      e.stopPropagation();
-      soundOn = !soundOn;
-      soundToggle.textContent = soundOn ? "🔊 Chimes: ON" : "🔇 Chimes: OFF";
-    });
-
-    /* ========================
-       2. FAST SPRITE-CACHED FLOWER SHOWER
-    ======================== */
-    const canvas = document.getElementById("flower-canvas");
-    const ctx = canvas.getContext("2d");
-    const flowerCountEl = document.getElementById("flower-count");
-    const glyphs = ["🌸", "🌺", "🌷", "🌼", "🌻", "🌹", "💮", "✨"];
-
-    // Pre-render each emoji ONCE to a tiny offscreen canvas for lag-free 60fps
-    const sprites = glyphs.map((icon) => {
-      const off = document.createElement("canvas");
-      off.width = 48;
-      off.height = 48;
-      const octx = off.getContext("2d");
-      octx.font = "34px 'Segoe UI Emoji', 'Apple Color Emoji', 'Noto Color Emoji', serif";
-      octx.textAlign = "center";
-      octx.textBaseline = "middle";
-      octx.fillText(icon, 24, 26);
-      return off;
-    });
-
-    const MAX_PARTICLES = 90;
-    let particles = [];
-    let totalSent = 0;
-    let animating = false;
-
-    function resize() {
-      canvas.width = window.innerWidth;
-      canvas.height = window.innerHeight;
-    }
-    window.addEventListener("resize", resize);
-    resize();
-
-    function spawnFlowers(x, y, count = 10) {
-      for (let i = 0; i < count; i++) {
-        const angle = (Math.PI * 2 * i) / count + (Math.random() - 0.5) * 0.5;
-        const speed = 2.4 + Math.random() * 4.8;
-        particles.push({
-          x, y,
-          vx: Math.cos(angle) * speed,
-          vy: Math.sin(angle) * speed - 2.4,
-          g: 0.14 + Math.random() * 0.05,
-          size: 22 + Math.random() * 14,
-          rot: Math.random() * Math.PI * 2,
-          vrot: (Math.random() - 0.5) * 0.12,
-          alpha: 1,
-          sprite: sprites[Math.floor(Math.random() * sprites.length)]
-        });
-      }
-      // Top-of-screen flower shower
-      for (let j = 0; j < 4; j++) {
-        particles.push({
-          x: Math.random() * canvas.width,
-          y: -24 - Math.random() * 40,
-          vx: (Math.random() - 0.5) * 1.4,
-          vy: 2.5 + Math.random() * 2.5,
-          g: 0.04,
-          size: 24 + Math.random() * 12,
-          rot: Math.random() * Math.PI * 2,
-          vrot: (Math.random() - 0.5) * 0.08,
-          alpha: 1,
-          sprite: sprites[Math.floor(Math.random() * sprites.length)]
-        });
-      }
-      if (particles.length > MAX_PARTICLES) {
-        particles.splice(0, particles.length - MAX_PARTICLES);
-      }
-      totalSent += count;
-      flowerCountEl.textContent = totalSent;
-
-      if (!animating) {
-        animating = true;
-        requestAnimationFrame(loop);
-      }
-    }
-
-    function loop() {
-      ctx.clearRect(0, 0, canvas.width, canvas.height);
-      for (let i = particles.length - 1; i >= 0; i--) {
-        const p = particles[i];
-        p.x += p.vx;
-        p.y += p.vy;
-        p.vy += p.g;
-        p.rot += p.vrot;
-        if (p.y > canvas.height * 0.7) p.alpha -= 0.025;
-
-        if (p.alpha <= 0 || p.y > canvas.height + 40) {
-          particles.splice(i, 1);
-          continue;
-        }
-
-        ctx.save();
-        ctx.globalAlpha = p.alpha;
-        ctx.translate(p.x, p.y);
-        ctx.rotate(p.rot);
-        const half = p.size * 0.5;
-        ctx.drawImage(p.sprite, -half, -half, p.size, p.size);
-        ctx.restore();
-      }
-
-      if (particles.length > 0) {
-        requestAnimationFrame(loop);
-      } else {
-        ctx.clearRect(0, 0, canvas.width, canvas.height);
-        animating = false;
-      }
-    }
-
-    document.addEventListener("pointerdown", (e) => {
-      spawnFlowers(e.clientX, e.clientY, 8);
-      playChime();
-    });
-
-    /* ========================
-       3. PAGE NAVIGATION
-    ======================== */
-    function goPage(num) {
-      document.querySelectorAll(".page").forEach((p, idx) => {
-        p.classList.toggle("active", idx + 1 === num);
-      });
-      document.querySelectorAll(".nav-btn").forEach((b) => {
-        b.classList.toggle("active", Number(b.dataset.page) === num);
-      });
-      window.scrollTo({ top: 0, behavior: "smooth" });
-    }
-
-    /* ========================
-       4. ENVELOPE
-    ======================== */
-    const envelope = document.getElementById("envelope");
-    const letter = document.getElementById("letter");
-    const envHint = document.getElementById("env-hint");
-
-    envelope.addEventListener("click", () => {
-      const opening = !envelope.classList.contains("open");
-      envelope.classList.toggle("open");
-      letter.classList.toggle("show");
-      envHint.textContent = opening ? "Tap again to fold it back" : "Tap the wax seal to open";
-      if (opening) {
-        const r = envelope.getBoundingClientRect();
-        spawnFlowers(r.left + r.width / 2, r.top + 60, 18);
-        scale.slice(0, 4).forEach((n, i) => setTimeout(() => playChime(n), i * 85));
-      }
-    });
-
-    /* ========================
-       5. RAGE SMASHER
-    ======================== */
-    let rage = 100;
-    const smashBtn = document.getElementById("smash-btn");
-    const meterFill = document.getElementById("meter-fill");
-    const rageStatus = document.getElementById("rage-status");
-    const resetRage = document.getElementById("reset-rage");
-
-    smashBtn.addEventListener("click", () => {
-      if (rage <= 0) return;
-      rage = Math.max(0, rage - 10);
-      meterFill.style.width = rage + "%";
-      smashBtn.classList.remove("shake");
-      void smashBtn.offsetWidth;
-      smashBtn.classList.add("shake");
-
-      const r = smashBtn.getBounding
